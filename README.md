@@ -5,7 +5,7 @@
 ### *Capture, Save, and Share Webpages with Style*
 
 [![Chrome Web Store](https://img.shields.io/badge/Chrome-Extension-blue?style=for-the-badge&logo=google-chrome&logoColor=white)](https://chrome.google.com/webstore)
-[![Version](https://img.shields.io/badge/version-2.0.0-orange?style=for-the-badge)](https://github.com/zaeemshakeel/SnapMaster-Pro)
+[![Version](https://img.shields.io/badge/version-1.0.0-orange?style=for-the-badge)](https://github.com/zaeemshakeel/SnapMaster-Pro)
 [![License](https://img.shields.io/badge/license-MIT-green?style=for-the-badge)](LICENSE)
 [![Made with ❤️](https://img.shields.io/badge/Made%20with-❤️-red?style=for-the-badge)](https://zaeemshakeel.vercel.app)
 [![GitHub issues](https://img.shields.io/github/issues/zaeemshakeel/SnapMaster-Pro?style=for-the-badge)](https://github.com/zaeemshakeel/SnapMaster-Pro/issues)
@@ -69,11 +69,64 @@ SnapMaster Pro is perfect for:
 
 ---
 
-## 🚀 Quick Installation
+## 📥 How to Install SnapMaster Pro
 
-### Method 1: From Source (Developer Mode)
+### Step 1: Download the Extension
 
-1. **Clone the repository**
+#### Option A: Using Git (Recommended for Developers)
+
 ```bash
 git clone https://github.com/zaeemshakeel/SnapMaster-Pro.git
 cd SnapMaster-Pro
+```
+
+#### Option B: Download ZIP
+
+1. Go to:
+   https://github.com/zaeemshakeel/SnapMaster-Pro
+
+2. Click the green **Code** button.
+
+3. Select **Download ZIP**.
+
+4. Extract the ZIP file to a folder on your computer.
+
+---
+
+### Step 2: Enable Developer Mode in Chrome
+
+1. Open Chrome and go to:
+
+```
+chrome://extensions/
+```
+
+2. Enable **Developer mode** using the toggle in the top-right corner.
+
+3. Click **Load unpacked**.
+
+4. Select the extracted **SnapMaster-Pro** folder.
+
+5. The extension will now appear in your extensions list.
+
+---
+
+### Step 3: Pin the Extension
+
+1. Click the **Extensions** icon in Chrome's toolbar.
+2. Find **SnapMaster Pro**.
+3. Click the **Pin** icon so it always appears in your toolbar.
+
+---
+
+### 🎉 You're Ready!
+
+Open any webpage and click the SnapMaster Pro icon to:
+
+- 📸 Capture the visible area
+- 🌐 Capture the entire webpage
+- 💾 Save screenshots automatically
+- ⚡ Use keyboard shortcuts for faster access
+
+Enjoy using **SnapMaster Pro!**
+
