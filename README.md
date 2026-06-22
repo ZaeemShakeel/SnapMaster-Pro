@@ -20,8 +20,7 @@
 
 **SnapMaster Pro** is a powerful and elegant Chrome extension that allows you to capture stunning screenshots of any webpage. Whether you need to capture the visible area or the entire page with auto-scroll, SnapMaster Pro makes it effortless with a beautiful orange-themed interface.
 
-<img width="404" height="674" alt="image" src="https://github.com/user-attachments/assets/071d6e13-7143-40a5-a904-3bd762690aab" />
-
+<img width="400" height="671" alt="image" src="https://github.com/user-attachments/assets/56879bd7-128e-4640-a24a-f9cb7c5f4006" />
 
 **Created by [Zaeem Shakeel](https://zaeemshakeel.vercel.app)**
 
