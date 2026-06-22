@@ -1,0 +1,445 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title>SnapMaster Pro</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      width: 320px;
+      background: linear-gradient(135deg, #ff6b35 0%, #f7931e 100%);
+      font-family: 'Segoe UI', -apple-system, BlinkMacSystemFont, sans-serif;
+      padding: 0;
+      overflow: hidden;
+    }
+
+    .container {
+      background: rgba(255, 255, 255, 0.95);
+      backdrop-filter: blur(20px);
+      border-radius: 16px;
+      margin: 10px;
+      padding: 16px 18px;
+      box-shadow: 0 15px 40px rgba(255, 107, 53, 0.3);
+      animation: slideUp 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    @keyframes slideUp {
+      from {
+        opacity: 0;
+        transform: translateY(20px) scale(0.95);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+
+    @keyframes pulse {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.05); }
+    }
+
+    @keyframes gradientShift {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+
+    @keyframes spin {
+      0% { transform: rotate(0deg); }
+      100% { transform: rotate(360deg); }
+    }
+
+    @keyframes progressBar {
+      0% { width: 0%; }
+      100% { width: 100%; }
+    }
+
+    .header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 14px;
+      padding-bottom: 12px;
+      border-bottom: 2px solid rgba(255, 107, 53, 0.15);
+    }
+
+    .header-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .logo {
+      width: 36px;
+      height: 36px;
+      background: linear-gradient(135deg, #ff6b35 0%, #f7931e 100%);
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 18px;
+      color: white;
+      animation: pulse 2s ease-in-out infinite;
+      box-shadow: 0 3px 12px rgba(255, 107, 53, 0.4);
+    }
+
+    .header h1 {
+      font-size: 17px;
+      font-weight: 700;
+      background: linear-gradient(135deg, #ff6b35 0%, #f7931e 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .header .version {
+      font-size: 10px;
+      color: #999;
+      background: #f0f0f0;
+      padding: 1px 8px;
+      border-radius: 10px;
+      -webkit-text-fill-color: #999;
+    }
+
+    .options {
+      margin-bottom: 12px;
+    }
+
+    .option-group {
+      background: linear-gradient(135deg, #fff8f3 0%, #fff0e6 100%);
+      border-radius: 10px;
+      padding: 10px 14px;
+      margin-bottom: 8px;
+      border: 1px solid rgba(255, 107, 53, 0.12);
+      transition: all 0.3s ease;
+    }
+
+    .option-group:hover {
+      border-color: #ff6b35;
+      box-shadow: 0 3px 12px rgba(255, 107, 53, 0.1);
+      transform: translateX(3px);
+    }
+
+    .option-group label {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 13px;
+      color: #2d3748;
+      font-weight: 500;
+      cursor: pointer;
+    }
+
+    .option-group label i {
+      color: #ff6b35;
+      width: 18px;
+      font-size: 14px;
+    }
+
+    .option-group input[type="checkbox"] {
+      width: 16px;
+      height: 16px;
+      cursor: pointer;
+      accent-color: #ff6b35;
+      margin-left: auto;
+    }
+
+    .option-group select {
+      width: 100%;
+      padding: 6px 10px;
+      margin-top: 6px;
+      border: 2px solid rgba(255, 107, 53, 0.2);
+      border-radius: 8px;
+      font-size: 12px;
+      background: white;
+      color: #2d3748;
+      transition: all 0.3s ease;
+      cursor: pointer;
+    }
+
+    .option-group select:focus {
+      border-color: #ff6b35;
+      outline: none;
+      box-shadow: 0 0 0 3px rgba(255, 107, 53, 0.15);
+    }
+
+    .capture-btn {
+      width: 100%;
+      padding: 12px;
+      background: linear-gradient(135deg, #ff6b35 0%, #f7931e 100%);
+      background-size: 200% 200%;
+      animation: gradientShift 3s ease infinite;
+      color: white;
+      border: none;
+      border-radius: 12px;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      box-shadow: 0 4px 15px rgba(255, 107, 53, 0.4);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .capture-btn::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: -100%;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+      transition: left 0.5s;
+    }
+
+    .capture-btn:hover::before {
+      left: 100%;
+    }
+
+    .capture-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 25px rgba(255, 107, 53, 0.5);
+    }
+
+    .capture-btn:active {
+      transform: translateY(0) scale(0.98);
+    }
+
+    .capture-btn:disabled {
+      opacity: 0.7;
+      cursor: not-allowed;
+      transform: none;
+    }
+
+    .capture-btn .spinner {
+      display: inline-block;
+      animation: spin 1s linear infinite;
+    }
+
+    .progress-container {
+      margin-top: 10px;
+      display: none;
+    }
+
+    .progress-container.active {
+      display: block;
+    }
+
+    .progress-bar {
+      width: 100%;
+      height: 4px;
+      background: #f0f0f0;
+      border-radius: 2px;
+      overflow: hidden;
+    }
+
+    .progress-bar .fill {
+      height: 100%;
+      background: linear-gradient(135deg, #ff6b35 0%, #f7931e 100%);
+      width: 0%;
+      transition: width 0.3s ease;
+      border-radius: 2px;
+    }
+
+    .progress-text {
+      font-size: 11px;
+      color: #666;
+      margin-top: 4px;
+      text-align: center;
+    }
+
+    .status {
+      margin-top: 10px;
+      padding: 8px 12px;
+      border-radius: 8px;
+      font-size: 12px;
+      text-align: center;
+      display: none;
+      animation: slideUp 0.3s ease;
+      font-weight: 500;
+    }
+
+    .status.success {
+      display: block;
+      background: linear-gradient(135deg, #e6f4ea 0%, #d4edda 100%);
+      color: #155724;
+      border: 1px solid #b7e1cd;
+    }
+
+    .status.error {
+      display: block;
+      background: linear-gradient(135deg, #fce8e6 0%, #f8d7da 100%);
+      color: #721c24;
+      border: 1px solid #f5c6cb;
+    }
+
+    .status.info {
+      display: block;
+      background: linear-gradient(135deg, #fff3e0 0%, #ffe0b2 100%);
+      color: #e65100;
+      border: 1px solid #ffcc80;
+    }
+
+    .footer {
+      margin-top: 12px;
+      padding-top: 12px;
+      border-top: 2px solid rgba(255, 107, 53, 0.12);
+      text-align: center;
+    }
+
+    .footer .creator {
+      font-size: 11px;
+      color: #6c757d;
+      margin-bottom: 4px;
+    }
+
+    .footer .creator a {
+      color: #ff6b35;
+      text-decoration: none;
+      font-weight: 600;
+      transition: all 0.3s ease;
+      position: relative;
+    }
+
+    .footer .creator a::after {
+      content: '';
+      position: absolute;
+      bottom: -2px;
+      left: 0;
+      width: 0;
+      height: 2px;
+      background: linear-gradient(135deg, #ff6b35 0%, #f7931e 100%);
+      transition: width 0.3s ease;
+    }
+
+    .footer .creator a:hover::after {
+      width: 100%;
+    }
+
+    .footer .creator a:hover {
+      color: #f7931e;
+    }
+
+    .footer .shortcuts {
+      font-size: 10px;
+      color: #999;
+      margin-top: 6px;
+    }
+
+    .footer .shortcuts kbd {
+      background: #f1f3f4;
+      padding: 1px 6px;
+      border-radius: 3px;
+      border: 1px solid #dadce0;
+      font-size: 9px;
+      font-weight: 600;
+      color: #555;
+    }
+
+    .badge {
+      display: inline-block;
+      background: linear-gradient(135deg, #ff6b35 0%, #f7931e 100%);
+      color: white;
+      padding: 1px 10px;
+      border-radius: 10px;
+      font-size: 9px;
+      font-weight: 600;
+      margin-left: 4px;
+      -webkit-text-fill-color: white;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="header">
+      <div class="header-left">
+        <div class="logo">
+          <i class="fas fa-camera"></i>
+        </div>
+        <div>
+          <h1>SnapMaster <span class="badge">Pro</span></h1>
+          <span class="version">v2.0</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="options">
+      <div class="option-group">
+        <label>
+          <i class="fas fa-expand"></i>
+          <span>Full Page (Auto-Scroll)</span>
+          <input type="checkbox" id="fullPage" checked>
+        </label>
+      </div>
+
+      <div class="option-group">
+        <label>
+          <i class="fas fa-eye"></i>
+          <span>Visible Area Only</span>
+          <input type="checkbox" id="visibleOnly">
+        </label>
+      </div>
+
+      <div class="option-group">
+        <label style="margin-bottom: 6px;">
+          <i class="fas fa-image"></i>
+          <span>Image Quality</span>
+        </label>
+        <select id="quality">
+          <option value="0.5">Standard (Smaller)</option>
+          <option value="0.8" selected>High (Balanced)</option>
+          <option value="1.0">Maximum (Larger)</option>
+        </select>
+      </div>
+
+      <div class="option-group">
+        <label style="margin-bottom: 6px;">
+          <i class="fas fa-file-export"></i>
+          <span>Export Format</span>
+        </label>
+        <select id="format">
+          <option value="png">PNG (Lossless)</option>
+          <option value="jpeg">JPEG (Smaller)</option>
+        </select>
+      </div>
+    </div>
+
+    <button class="capture-btn" id="captureBtn">
+      <i class="fas fa-camera"></i>
+      <span>Capture</span>
+    </button>
+
+    <div class="progress-container" id="progressContainer">
+      <div class="progress-bar">
+        <div class="fill" id="progressFill"></div>
+      </div>
+      <div class="progress-text" id="progressText">Capturing sections...</div>
+    </div>
+
+    <div class="status" id="status"></div>
+
+    <div class="footer">
+      <div class="creator">
+        Created with ❤️ by 
+        <a href="https://zaeemshakeel.vercel.app" target="_blank">Zaeem Shakeel</a>
+      </div>
+      <div class="shortcuts">
+        <kbd>Ctrl+Shift+S</kbd> or <kbd>⌘+Shift+S</kbd>
+      </div>
+    </div>
+  </div>
+
+  <script src="popup.js"></script>
+</body>
+</html>
